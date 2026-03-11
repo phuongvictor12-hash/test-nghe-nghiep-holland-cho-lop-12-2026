@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bài test hướng nghiệp </title>
+
+<style>
+
+body{
+font-family:'Be Vietnam Pro',sans-serif;
+
+background-image:url("https://images.unsplash.com/photo-1503676260728-1c00da094a0b");
+
+background-size:cover;
+background-position:center;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+height:100vh;
+margin:0;
+}
+
+.card{
+
+background:rgba(255,255,255,0.95);
+
+width:650px;
+
+padding:40px;
+
+border-radius:20px;
+
+box-shadow:0 20px 40px rgba(0,0,0,0.3);
+
+text-align:center;
+
+animation:fade 0.6s;
+
+}
+
+@keyframes fade{
+
+from{opacity:0;transform:translateY(20px)}
+to{opacity:1}
+
+}
+
+h1{
+
+color:#2d3de0;
+
+}
+
+.note{
+
+font-size:14px;
+
+color:#666;
+
+margin-top:10px;
+
+}
+
+.progress{
+
+background:#eee;
+height:10px;
+border-radius:10px;
+margin:20px 0;
+
+}
+
+.bar{
+
+height:10px;
+background:#2d3de0;
+width:0%;
+border-radius:10px;
+transition:0.4s;
+
+}
+
+img{
+
+width:100%;
+height:230px;
+
+object-fit:cover;
+
+border-radius:12px;
+
+margin-bottom:20px;
+
+}
+
+button{
+
+width:100%;
+
+padding:14px;
+
+margin:10px 0;
+
+border:none;
+
+border-radius:12px;
+
+background:#2d3de0;
+
+color:white;
+
+font-size:16px;
+
+cursor:pointer;
+
+transition:0.3s;
+
+}
+
+button:hover{
+
+background:#1a27b8;
+
+transform:scale(1.05);
+
+}
+
+.back{
+
+background:#888;
+
+}
+
+.home{
+
+background:#16a085;
+
+}
+
+</style>
+</head>
+
+<body>
+
+<audio autoplay loop>
+<source src="https://cdn.pixabay.com/audio/2022/03/15/audio_8b6bde6e34.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card" id="app">
+
+<h1>Chào mừng bạn đến với bài test hướng nghiệp Holland</h1>
+
+<p class="note">Nguyễn Thị Lan Phương-12I</p>
+
+<button onclick="startTest()">Bắt đầu</button>
+
+</div>
+
+<script>
+
+let score={R:0,I:0,A:0,S:0,E:0,C:0}
+let history=[]
+let step=0
+
+let questions=[
+
+["https://thietbivntech.vn/wp-content/uploads/2024/12/dich-vu-bao-tri-may-cnc-9.webp","Tôi thích sửa chữa máy móc.","R"],
+
+["https://images.unsplash.com/photo-1500530855697-b586d89ba3ee","Tôi thích làm việc ngoài trời.","R"],
+
+["https://media.istockphoto.com/id/941796726/vi/anh/nam-k%E1%BB%B9-s%C6%B0-t%E1%BB%B1-tin-ki%E1%BB%83m-tra-khung-g%E1%BA%A7m-xe.jpg?s=612x612&w=0&k=20&c=NGfMcac0Eib_ZnS3K4bButp0WCM6HThFXIHDdazSOBI=","Tôi thích lắp ráp đồ vật.","R"],
+
+["https://huongnghiepviet.com/tuyen-sinh/images/art_img/4199/dap-an-mon-hoa-hoc.jpg","Tôi thích nghiên cứu khoa học.","I"],
+
+["https://www.pace.edu.vn/uploads/news/2023/04/7-phuong-phap-cai-thien-ky-nang-giai-quyet-van-de.jpg","Tôi thích giải các vấn đề phức tạp.","I"],
+
+["https://congnghedonga.tuyensinhmba.vn/wp-content/uploads/2018/07/Phan-tich-kinh-doanh.jpg","Tôi thích phân tích dữ liệu.","I"],
+
+["https://mythuatcongnghiep.edu.vn/wp-content/uploads/2024/11/tim-hieu-ve-hoi-hoa.jpg","Tôi thích vẽ hoặc sáng tạo.","A"],
+
+["https://cdn1.123job.vn/123job/uploads/2024/07/01/2024_07_01______1958180351762a3a2890dbfb7a5b85d6.jpg","Tôi thích viết lách.","A"],
+
+["https://mythuatcongnghiep.edu.vn/wp-content/uploads/2024/11/tim-hieu-ve-hoi-hoa_1.jpg","Tôi thích nghệ thuật.","A"],
+
+["https://www.vietnamworks.com/hrinsider/wp-content/uploads/2023/04/chuyen-vien-kinh-doanh-la-gi-2.jpg","Tôi thích giúp đỡ người khác.","S"],
+
+["https://vicschool.edu.vn/wp-content/uploads/2024/05/IMG_4365-scaled.jpg","Tôi thích dạy học.","S"],
+
+["https://base.vn/wp-content/uploads/2024/08/ky-nang-lam-viec-nhom-la-gi-1024x576.webp","Tôi thích làm việc nhóm.","S"],
+
+["https://cdn.vietnambiz.vn/171464876016439296/2020/6/4/labusinessportal-15912414682771313787976.jpg","Tôi thích kinh doanh.","E"],
+
+["https://hiu.vn/wp-content/uploads/2021/10/quan-tri-kinh-doanh-hiu-1-1.jpeg","Tôi thích lãnh đạo.","E"],
+
+["https://images.unsplash.com/photo-1559136555-9303baea8ebd","Tôi thích thuyết phục người khác.","E"],
+
+["https://cdn.hdbank.com.vn/hdbank-file/news/kinhdoanhlagithumbnail_1736485080827.jpg","Tôi thích làm việc với số liệu.","C"],
+
+["https://som.edu.vn/wp-content/uploads/2024/04/vi-sao-nen-hoc-phan-tich-kinh-doanh-1024x640.jpeg","Tôi thích sắp xếp hồ sơ.","C"],
+
+["https://media.dolenglish.vn/PUBLIC/MEDIA/480313bc-4396-47df-bd4e-6f83aeff77df.jpg","Tôi thích công việc có quy trình.","C"]
+
+]
+
+function startTest(){
+
+document.getElementById("app").innerHTML=
+
+'<h1>Bài test sở thích nghề nghiệp</h1>'+
+
+'<div class="progress"><div class="bar" id="bar"></div></div>'+
+
+'<img id="img">'+
+
+'<div id="question"></div>'+
+
+'<button onclick="answer(1)">Phù hợp với tôi</button>'+
+
+'<button onclick="answer(0)">Không phù hợp</button>'+
+
+'<button class="back" onclick="back()">Quay lại câu trước</button>'
+
+showQuestion()
+
+}
+
+function showQuestion(){
+
+document.getElementById("question").innerText=questions[step][1]
+
+document.getElementById("img").src=questions[step][0]
+
+let percent=(step/questions.length)*100
+
+document.getElementById("bar").style.width=percent+"%"
+
+}
+
+function answer(value){
+
+let type=questions[step][2]
+
+score[type]+=value
+
+history.push(type)
+
+step++
+
+if(step<questions.length){
+
+showQuestion()
+
+}else{
+
+showResult()
+
+}
+
+}
+
+function back(){
+
+if(step>0){
+
+step--
+
+let last=history.pop()
+
+score[last]--
+
+showQuestion()
+
+}
+
+}
+
+function showResult(){
+
+let sorted=Object.entries(score).sort((a,b)=>b[1]-a[1])
+
+let code=sorted[0][0]+sorted[1][0]+sorted[2][0]
+
+let explain=""
+
+if(code.includes("R"))
+explain+="<b>Nhóm Kỹ thuật (Realistic)</b>: Bạn thích làm việc với máy móc, công cụ, hoặc các hoạt động thực hành. Những người thuộc nhóm này thường thích môi trường làm việc thực tế và ít mang tính lý thuyết.<br><br>Lĩnh vực phù hợp: kỹ thuật, cơ khí, xây dựng, công nghệ.<br><br>"
+
+if(code.includes("I"))
+explain+="<b>Nhóm Nghiên cứu (Investigative)</b>: Bạn thích tìm hiểu, phân tích và giải quyết vấn đề. Bạn thường tò mò và yêu thích khám phá tri thức mới.<br><br>Lĩnh vực phù hợp: khoa học, công nghệ, nghiên cứu, y học.<br><br>"
+
+if(code.includes("A"))
+explain+="<b>Nhóm Nghệ thuật (Artistic)</b>: Bạn có xu hướng sáng tạo, thích thể hiện cảm xúc và ý tưởng thông qua nghệ thuật hoặc sáng tạo.<br><br>Lĩnh vực phù hợp: thiết kế, âm nhạc, viết lách, truyền thông.<br><br>"
+
+if(code.includes("S"))
+explain+="<b>Nhóm Xã hội (Social)</b>: Bạn thích giúp đỡ và hỗ trợ người khác. Bạn thường có khả năng giao tiếp tốt và dễ đồng cảm với mọi người.<br><br>Lĩnh vực phù hợp: giáo dục, tâm lý, y tế, công tác xã hội.<br><br>"
+
+if(code.includes("E"))
+explain+="<b>Nhóm Quản lý – Kinh doanh (Enterprising)</b>: Bạn thích lãnh đạo, thuyết phục và tổ chức công việc. Bạn thường có khả năng ảnh hưởng và dẫn dắt người khác.<br><br>Lĩnh vực phù hợp: kinh doanh, quản trị, marketing, khởi nghiệp.<br><br>"
+
+if(code.includes("C"))
+explain+="<b>Nhóm Nghiệp vụ (Conventional)</b>: Bạn thích công việc có tính tổ chức, sắp xếp và làm việc với dữ liệu hoặc hệ thống rõ ràng.<br><br>Lĩnh vực phù hợp: kế toán, tài chính, hành chính, ngân hàng.<br><br>"
+
+document.getElementById("app").innerHTML=
+
+"<h1>Kết quả của bạn</h1>"+
+
+"<h2>"+code+"</h2>"+
+
+"<div style='text-align:left;margin-top:20px'>"+explain+"</div>"+
+
+"<button class='home' onclick='location.reload()'>Quay lại trang chủ</button>"
+
+}
+</script>
+
+</body>
+</html>
